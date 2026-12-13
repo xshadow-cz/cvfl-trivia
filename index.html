@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVFL Trivia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;500;700;900&family=Saira+Condensed:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'system-ui', 'sans-serif'],
+            display: ['Korolev', 'Korolev Condensed', 'Saira Condensed', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+    }
+    .font-display {
+      font-family: 'Korolev', 'Korolev Condensed', 'Saira Condensed', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#ebebeb] text-[#1a1a1a] font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-[#aefb12] selection:text-[#13236b]">
+
+  <!-- Top Brand Header (Lime Green Bar + Deep Navy Sub-Bar) -->
+  <header class="sticky top-0 z-30">
+    <!-- Primary Lime Bar -->
+    <div class="bg-[#aefb12] text-[#13236b]">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <button id="nav-home-btn" aria-label="CVFL Trivia" class="flex items-center text-left group focus:outline-none min-w-0">
+          <img
+            src="cvfl trivia_2.png"
+            alt="CVFL Trivia"
+            class="h-10 sm:h-12 w-auto object-contain shrink-0"
+            onerror="this.onerror=null; this.outerHTML='<svg class=&quot;h-10 sm:h-12 w-auto text-[#13236b] shrink-0&quot; viewBox=&quot;0 0 620 200&quot; fill=&quot;currentColor&quot; role=&quot;img&quot; aria-label=&quot;CVFL Trivia&quot;><text x=&quot;-6&quot; y=&quot;195&quot; font-family=&quot;Montserrat, Inter, sans-serif&quot; font-weight=&quot;900&quot; font-size=&quot;268&quot;>?</text><text x=&quot;152&quot; y=&quot;92&quot; font-family=&quot;Montserrat, Inter, sans-serif&quot; font-weight=&quot;900&quot; font-size=&quot;122&quot; letter-spacing=&quot;-2&quot;>CVFL</text><text x=&quot;150&quot; y=&quot;195&quot; font-family=&quot;Montserrat, Inter, sans-serif&quot; font-weight=&quot;900&quot; font-size=&quot;122&quot; letter-spacing=&quot;-2&quot;>TRIVIA</text></svg>';"
+          />
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="nav-create-btn" class="hidden px-3 sm:px-4 h-9 sm:h-10 bg-[#13236b] text-white hover:bg-[#0d194d] text-xs font-extrabold uppercase tracking-wider transition-colors items-center gap-1.5 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#aefb12] shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Nová otázka</span>
+          </button>
+          <button
+            id="nav-lock-btn"
+            type="button"
+            title="Přístup pro tvůrce"
+            aria-label="Přístup pro tvůrce"
+            class="w-9 h-9 sm:w-10 sm:h-10 bg-[#13236b] hover:bg-[#0d194d] text-white flex items-center justify-center transition-colors shrink-0"
+          >
+            <svg id="nav-lock-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navy Sub-Navigation Strip -->
+    <div class="bg-[#13236b] text-white">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-11 sm:h-10 flex items-center justify-between text-xs font-extrabold uppercase tracking-wider">
+        <div class="flex items-center gap-5 sm:gap-6">
+          <button type="button" id="subnav-choice-btn" class="py-2 uppercase text-[#aefb12] hover:text-[#aefb12] transition-colors">
+            TIPOVAČKA
+          </button>
+          <button type="button" id="subnav-open-btn" class="py-2 uppercase text-white/85 hover:text-[#aefb12] transition-colors">
+            BEZ NÁPOVĚDY
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Creator Lock Modal (Triggered only from top-right lock icon) -->
+  <div id="creator-auth-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-black/60">
+    <div class="bg-white text-[#1a1a1a] max-w-sm w-full relative">
+      <!-- Modal Top Lime Accent Bar -->
+      <div class="h-1.5 bg-[#aefb12] w-full"></div>
+
+      <div class="p-5 relative">
+        <button
+          type="button"
+          id="close-auth-modal-btn"
+          aria-label="Zavřít"
+          class="absolute top-5 right-5 w-8 h-8 bg-[#ebebeb] text-[#13236b] hover:bg-[#aefb12] flex items-center justify-center transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- Modal State A: First-Time Host Setup -->
+        <div id="modal-setup-section" class="hidden space-y-4">
+          <div class="flex items-center gap-3 pr-10">
+            <div class="w-9 h-9 bg-[#13236b] text-[#aefb12] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-extrabold uppercase tracking-tight text-[#13236b]">Nastavit heslo správce</h2>
+            </div>
+          </div>
+
+          <form id="setup-password-form" novalidate class="space-y-3">
+            <input
+              type="password"
+              id="setup-password-input"
+              placeholder="Vytvořte heslo (min. 4 znaky)"
+              class="w-full bg-[#ebebeb] px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none transition-colors"
+            />
+            <input
+              type="password"
+              id="setup-password-confirm"
+              placeholder="Potvrďte heslo"
+              class="w-full bg-[#ebebeb] px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none transition-colors"
+            />
+            <button
+              type="submit"
+              id="setup-password-btn"
+              class="w-full min-h-[42px] py-2.5 px-4 bg-[#aefb12] hover:bg-[#9ee60e] text-[#13236b] font-extrabold uppercase tracking-wider text-xs transition-colors"
+            >
+              Uložit heslo
+            </button>
+          </form>
+        </div>
+
+        <!-- Modal State B: Unlock Prompt -->
+        <div id="modal-unlock-section" class="hidden space-y-4">
+          <div class="flex items-center gap-3 pr-10">
+            <div class="w-9 h-9 bg-[#13236b] text-[#aefb12] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-extrabold uppercase tracking-tight text-[#13236b]">Přístup pro tvůrce</h2>
+            </div>
+          </div>
+
+          <form id="unlock-password-form" novalidate class="space-y-3">
+            <input
+              type="password"
+              id="unlock-password-input"
+              placeholder="Heslo správce..."
+              class="w-full bg-[#ebebeb] px-3.5 py-2.5 text-base sm:text-sm font-medium text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none transition-colors"
+            />
+            <button
+              type="submit"
+              class="w-full min-h-[42px] py-2.5 px-4 bg-[#aefb12] hover:bg-[#9ee60e] text-[#13236b] font-extrabold uppercase tracking-wider text-xs transition-colors"
+            >
+              Odemknout režim tvůrce
+            </button>
+          </form>
+        </div>
+
+        <!-- Modal State C: Unlocked Host Controls -->
+        <div id="modal-unlocked-section" class="hidden space-y-3">
+          <form id="modal-change-password-form" novalidate class="space-y-2.5">
+            <div class="min-h-[32px] flex items-center pr-10">
+              <label for="modal-new-password-input" class="text-xs font-extrabold uppercase tracking-wider text-[#13236b] leading-none">
+                Změnit heslo správce
+              </label>
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="password"
+                id="modal-new-password-input"
+                placeholder="Nové heslo..."
+                class="flex-1 min-w-0 bg-[#ebebeb] px-3 py-2 text-base sm:text-xs font-medium text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none transition-colors"
+              />
+              <button type="submit" class="px-3.5 py-2 min-h-[40px] bg-[#aefb12] hover:bg-[#9ee60e] text-[#13236b] text-xs font-extrabold uppercase tracking-wider shrink-0 transition-colors">
+                Uložit
+              </button>
+            </div>
+          </form>
+
+          <div class="pt-1">
+            <button
+              type="button"
+              id="modal-lock-btn"
+              class="w-full min-h-[42px] py-2.5 px-3.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold uppercase tracking-wider text-xs transition-colors"
+            >
+              Odhlásit se
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-50 flex flex-col gap-2 pointer-events-none sm:max-w-sm"></div>
+
+  <!-- Connection / Auth Status Banner -->
+  <div id="loading-overlay" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+    <div class="w-10 h-10 bg-[#aefb12] animate-pulse mb-4"></div>
+    <p class="text-xs font-extrabold uppercase tracking-wider text-[#13236b]">Připojování ke kvízu...</p>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="hidden flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8">
+
+    <!-- VIEW 1: CREATE QUESTION VIEW (SHOWN ONLY WHEN UNLOCKED) -->
+    <section id="view-create" class="hidden space-y-5 sm:space-y-6">
+      <!-- Lime Section Header Bar -->
+      <div class="bg-[#aefb12] px-4 py-2.5 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-[#13236b] shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <h1 id="create-section-title" class="font-display text-lg sm:text-xl font-extrabold uppercase tracking-wide text-[#13236b] leading-none">Vytvořit otázku</h1>
+        </div>
+        <button
+          type="button"
+          id="cancel-edit-btn"
+          class="hidden px-3 py-1 bg-[#13236b] hover:bg-[#0d194d] text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
+        >
+          Zrušit úpravu
+        </button>
+      </div>
+
+      <form id="create-form" novalidate class="bg-white p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
+        <!-- Question Type Selector -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b] mb-2.5">Typ odpovědi</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <button type="button" id="mode-choice-btn" class="p-3.5 sm:p-4 min-h-[54px] bg-[#13236b] text-white text-left transition-colors flex items-center gap-3.5">
+              <div class="w-9 h-9 bg-[#aefb12] text-[#13236b] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+              </div>
+              <div class="font-extrabold uppercase tracking-wider text-xs text-white">Tipovačka</div>
+            </button>
+
+            <button type="button" id="mode-open-btn" class="p-3.5 sm:p-4 min-h-[54px] bg-[#ebebeb] hover:bg-[#e0e0e0] text-[#1a1a1a] text-left transition-colors flex items-center gap-3.5">
+              <div class="w-9 h-9 bg-white text-[#13236b] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                </svg>
+              </div>
+              <div class="font-extrabold uppercase tracking-wider text-xs text-[#1a1a1a]">Bez nápovědy</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <div>
+          <label for="question-input" class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b] mb-2">Vaše otázka</label>
+          <textarea
+            id="question-input"
+            rows="1"
+            class="w-full bg-[#ebebeb] px-3.5 sm:px-4 py-3 text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none text-base font-medium transition-colors resize-none overflow-hidden"
+          ></textarea>
+          <p id="question-input-error" class="hidden mt-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-600">
+            Zadejte prosím znění otázky.
+          </p>
+        </div>
+
+        <!-- Multiple Choice Builder -->
+        <div id="choice-builder" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b]">Možnosti odpovědi <span class="font-medium normal-case text-[#555555]">(označte správnou)</span></label>
+            <button type="button" id="add-choice-btn" class="text-xs font-extrabold uppercase tracking-wider text-[#13236b] px-3 py-2 bg-[#aefb12] hover:bg-[#9ee60e] transition-colors">
+              + Přidat možnost
+            </button>
+          </div>
+          <div id="choices-list" class="space-y-2.5"></div>
+          <p id="choice-builder-error" class="hidden text-xs font-extrabold uppercase tracking-wider text-rose-600">
+            Vyplňte prosím všechny možnosti odpovědi.
+          </p>
+        </div>
+
+        <!-- Open Answer Builder -->
+        <div id="open-builder" class="hidden space-y-4">
+          <div>
+            <label for="open-correct-input" class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b] mb-1.5">Správná odpověď</label>
+            <input
+              type="text"
+              id="open-correct-input"
+              class="w-full bg-[#ebebeb] px-3.5 sm:px-4 py-3 text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none text-base font-medium"
+            />
+            <p id="open-correct-error" class="hidden mt-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-600">
+              Zadejte prosím správnou odpověď.
+            </p>
+          </div>
+          <div>
+            <label for="open-aliases-input" class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b] mb-1.5">
+              Uznávané varianty <span class="font-medium normal-case text-[#555555]">(volitelné, oddělené čárkou)</span>
+            </label>
+            <input
+              type="text"
+              id="open-aliases-input"
+              class="w-full bg-[#ebebeb] px-3.5 sm:px-4 py-3 text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none text-base sm:text-sm font-medium"
+            />
+          </div>
+        </div>
+
+        <!-- Optional Author Name -->
+        <div>
+          <label for="author-input" class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b] mb-1.5">
+            Vaše jméno <span class="font-medium normal-case text-[#555555]">(volitelné)</span>
+          </label>
+          <input
+            type="text"
+            id="author-input"
+            class="w-full bg-[#ebebeb] px-3.5 sm:px-4 py-3 text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none text-base sm:text-sm font-medium"
+          />
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+          <button
+            type="submit"
+            id="submit-question-btn"
+            class="w-full sm:w-auto min-h-[46px] px-7 py-3.5 bg-[#aefb12] hover:bg-[#9ee60e] text-[#13236b] font-extrabold uppercase tracking-wider text-xs transition-colors"
+          >
+            Zveřejnit otázku
+          </button>
+        </div>
+      </form>
+
+      <!-- Previous Days Questions Management -->
+      <div id="manage-questions-section" class="hidden space-y-3">
+        <div class="bg-[#aefb12] px-4 py-2.5 flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-[#13236b] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+          </svg>
+          <h2 class="font-display text-lg font-extrabold uppercase tracking-wide text-[#13236b] leading-none">Předchozí otázky</h2>
+        </div>
+        <div id="manage-questions-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PLAY & LIVE RESULTS VIEW (MAIN PAGE DAY-BY-DAY VIEW) -->
+    <section id="view-question" class="hidden space-y-4 sm:space-y-6">
+      <!-- Main White Question Block -->
+      <div class="bg-white p-4 sm:p-6 md:p-8">
+        <div class="flex items-start justify-between gap-3 sm:gap-4">
+          <h1 id="q-title" class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-[#1a1a1a] leading-tight break-words min-w-0"></h1>
+          <span id="q-total-badge" class="hidden text-xs font-extrabold uppercase tracking-wider text-[#13236b] bg-[#aefb12] px-2.5 sm:px-3 py-1 shrink-0 whitespace-nowrap mt-0.5 sm:mt-1">0 odpovědí</span>
+        </div>
+        <p id="q-author-pill" class="hidden mt-2 text-xs font-bold uppercase tracking-wider text-[#666666]"></p>
+
+        <!-- Answer Input Area -->
+        <div id="answer-form-container" class="mt-5 sm:mt-6">
+          <!-- Multiple Choice Play Options -->
+          <div id="play-choices-container" class="hidden space-y-2.5"></div>
+
+          <!-- Open Answer Play Input (Hidden after submitting) -->
+          <form id="play-open-form" novalidate class="hidden space-y-2.5">
+            <label for="play-open-input" class="block text-xs font-extrabold uppercase tracking-wider text-[#13236b]">Napište svou odpověď</label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                type="text"
+                id="play-open-input"
+                autocomplete="off"
+                placeholder="Zadejte svůj tip..."
+                class="flex-1 min-w-0 bg-[#ebebeb] px-3.5 sm:px-4 py-3.5 text-base font-semibold text-[#1a1a1a] placeholder-[#666666] focus:bg-[#e2e2e2] focus:outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                class="w-full sm:w-auto min-h-[48px] px-7 py-3.5 bg-[#aefb12] hover:bg-[#9ee60e] text-[#13236b] font-extrabold uppercase tracking-wider text-xs transition-colors shrink-0"
+              >
+                Odeslat odpověď
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- User's Submission Feedback Banner (Open Answer Only) -->
+        <div id="user-result-banner" class="hidden mt-5 sm:mt-6 bg-[#ebebeb] p-4 flex items-center gap-3.5">
+          <div id="user-result-icon" class="w-9 h-9 flex items-center justify-center shrink-0 font-extrabold text-base"></div>
+          <div class="min-w-0">
+            <div id="user-result-heading" class="font-display font-extrabold uppercase text-lg text-[#1a1a1a] leading-none"></div>
+            <div id="user-result-subtext" class="text-xs font-semibold mt-1 text-[#555555] break-words"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day Navigation Strip -->
+      <div class="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          id="prev-day-btn"
+          aria-label="Předchozí otázka"
+          class="h-11 px-3 sm:px-4 bg-[#aefb12] hover:bg-[#9ee60e] disabled:bg-[#666666] disabled:text-white disabled:pointer-events-none text-[#13236b] font-extrabold uppercase tracking-wider text-xs flex items-center gap-1 sm:gap-1.5 transition-colors shrink-0"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+          </svg>
+          <span>Předchozí</span>
+        </button>
+
+        <div class="h-11 px-3 sm:px-6 bg-white flex items-center justify-center text-xs font-extrabold uppercase tracking-wider text-[#13236b] text-center whitespace-nowrap">
+          <span id="nav-strip-label">Den 1 z 1</span>
+          <span id="nav-today-badge" class="hidden ml-2 px-2 py-0.5 bg-[#aefb12] text-[#13236b] text-[10px] font-extrabold uppercase tracking-wider">DNES</span>
+        </div>
+
+        <button
+          type="button"
+          id="next-day-btn"
+          aria-label="Další otázka"
+          class="h-11 px-3 sm:px-4 bg-[#aefb12] hover:bg-[#9ee60e] disabled:bg-[#666666] disabled:text-white disabled:pointer-events-none text-[#13236b] font-extrabold uppercase tracking-wider text-xs flex items-center gap-1 sm:gap-1.5 transition-colors shrink-0"
+        >
+          <span>Další</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Live Analytics & Results Section -->
+      <div id="results-dashboard" class="hidden space-y-4 sm:space-y-6">
+        <!-- Lime Banner -->
+        <div class="bg-[#aefb12] px-4 py-2.5 flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-[#13236b] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
+            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+          </svg>
+          <h2 class="font-display text-lg sm:text-xl font-extrabold uppercase tracking-wide text-[#13236b] leading-none">Přehled úspěšnosti</h2>
+        </div>
+
+        <!-- Two Flat White Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div class="bg-white p-4 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#13236b] flex items-center gap-2">
+                <span class="w-6 h-6 bg-[#aefb12] text-[#13236b] flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+                Správná odpověď
+              </span>
+              <span id="stat-good-count" class="text-xs font-bold uppercase text-[#666666] whitespace-nowrap">0 lidí</span>
+            </div>
+            <div id="stat-good-pct" class="font-display text-4xl sm:text-5xl font-extrabold text-[#1a1a1a] mt-3 leading-none">0%</div>
+            <div class="w-full h-2.5 bg-[#ebebeb] overflow-hidden mt-4">
+              <div id="stat-good-bar" class="h-full bg-[#aefb12] transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#13236b] flex items-center gap-2">
+                <span class="w-6 h-6 bg-rose-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">✕</span>
+                Špatná odpověď
+              </span>
+              <span id="stat-wrong-count" class="text-xs font-bold uppercase text-[#666666] whitespace-nowrap">0 lidí</span>
+            </div>
+            <div id="stat-wrong-pct" class="font-display text-4xl sm:text-5xl font-extrabold text-[#1a1a1a] mt-3 leading-none">0%</div>
+            <div class="w-full h-2.5 bg-[#ebebeb] overflow-hidden mt-4">
+              <div id="stat-wrong-bar" class="h-full bg-rose-600 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Distribution OR Open Answer Most Used Guesses -->
+        <div id="choice-distribution-section" class="hidden bg-white p-4 sm:p-6">
+          <h3 class="font-display text-lg font-extrabold uppercase tracking-wide text-[#13236b] mb-4">Hlasování podle možností</h3>
+          <div id="choice-distribution-list" class="space-y-4"></div>
+        </div>
+
+        <div id="open-guesses-section" class="hidden bg-white p-4 sm:p-6">
+          <h3 class="font-display text-lg font-extrabold uppercase tracking-wide text-[#13236b] mb-4">Nejčastější tipy</h3>
+          <div id="open-guesses-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: EMPTY STATE WHEN NO QUESTIONS EXIST YET -->
+    <section id="view-explore" class="hidden space-y-5 sm:space-y-6">
+      <div id="explore-header" class="hidden bg-[#aefb12] px-4 py-2.5 flex items-center justify-between gap-3">
+        <h1 class="font-display text-lg sm:text-xl font-extrabold uppercase tracking-wide text-[#13236b] leading-none">CVFL Trivia</h1>
+        <button id="explore-new-btn" class="hidden px-4 py-1.5 bg-[#13236b] hover:bg-[#0d194d] text-white text-xs font-extrabold uppercase tracking-wider">
+          + Vytvořit Den 1
+        </button>
+      </div>
+
+      <div id="explore-list" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Firebase & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- 1. Firebase Initialization ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYOxHGqZ4OCO4xOmHck8bWMo7WduxcQw0",
+      authDomain: "cvfl-trivia.firebaseapp.com",
+      projectId: "cvfl-trivia",
+      storageBucket: "cvfl-trivia.firebasestorage.app",
+      messagingSenderId: "339773458206",
+      appId: "1:339773458206:web:dadfe322b70f85779f2b0f",
+      measurementId: "G-GRL7N9J1QN"
+    };
+    const appId = "cvfl-trivia-live";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const questionsCol = collection(db, "artifacts", appId, "public", "data", "questions");
+    const answersCol = collection(db, "artifacts", appId, "public", "data", "answers");
+    const settingsDocRef = doc(db, "artifacts", appId, "public", "data", "settings", "hostAccess");
+
+    // --- 2. Application State ---
+    const SESSION_PW_KEY = "triviapulse_creator_pw_hash";
+    const SESSION_ANSWERS_KEY = "triviapulse_submitted_answers";
+    let currentUser = null;
+    let settingsLoaded = false;
+    let storedPasswordHash = null;
+    let isCreatorUnlocked = false;
+
+    let allQuestions = [];
+    let allAnswers = [];
+    let activeCategory = "choice";
+    let activeQuestionId = null;
+
+    let createMode = "choice";
+    let editingQuestionId = null;
+    let pendingDeleteQuestionId = null;
+    let builderChoices = [
+      { id: "c1", text: "" },
+      { id: "c2", text: "" },
+      { id: "c3", text: "" },
+      { id: "c4", text: "" }
+    ];
+    let correctChoiceIndex = 0;
+
+    const sessionSubmittedByQ = new Map();
+    const revealedResultsForQ = new Set();
+
+    try {
+      const cachedRaw = sessionStorage.getItem(SESSION_ANSWERS_KEY);
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && typeof parsed === "object") {
+          Object.entries(parsed).forEach(([qId, rec]) => {
+            if (rec && typeof rec === "object") {
+              sessionSubmittedByQ.set(qId, rec);
+              revealedResultsForQ.add(qId);
+            }
+          });
+        }
+      }
+    } catch (err) {
+      // Ignore storage access issues
+    }
+
+    function persistSessionSubmission(qId, record) {
+      sessionSubmittedByQ.set(qId, record);
+      revealedResultsForQ.add(qId);
+      try {
+        const serialized = {};
+        sessionSubmittedByQ.forEach((val, key) => {
+          serialized[key] = val;
+        });
+        sessionStorage.setItem(SESSION_ANSWERS_KEY, JSON.stringify(serialized));
+      } catch (err) {
+        // Ignore storage quota issues
+      }
+    }
+
+    // --- 3. Helper Utilities & Password Hashing ---
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-[#13236b] text-white",
+        success: "bg-[#aefb12] text-[#13236b]",
+        error: "bg-rose-600 text-white"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 text-xs font-extrabold uppercase tracking-wider shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function markFieldInvalid(el) {
+      if (!el) return;
+      el.classList.remove("bg-[#ebebeb]", "focus:bg-[#e2e2e2]");
+      el.classList.add("bg-rose-100", "text-rose-900", "placeholder-rose-400");
+    }
+
+    function clearFieldInvalid(el) {
+      if (!el) return;
+      el.classList.remove("bg-rose-100", "text-rose-900", "placeholder-rose-400");
+      el.classList.add("bg-[#ebebeb]", "focus:bg-[#e2e2e2]");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function normalizeAnswerText(str) {
+      return String(str ?? "")
+        .trim()
+        .toLowerCase()
+        .replace(/[.,!?;:'"()[\]{}]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    async function hashPassword(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(`triviapulse_salt_v1:${plainText}`);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getChronologicalQuestions(category = activeCategory) {
+      return [...allQuestions]
+        .filter((q) => (q.type || "choice") === category)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    }
+
+    function updateCategoryNavStyles() {
+      const choiceBtn = document.getElementById("subnav-choice-btn");
+      const openBtn = document.getElementById("subnav-open-btn");
+      if (!choiceBtn || !openBtn) return;
+
+      const isCreateOpen = !document.getElementById("view-create").classList.contains("hidden");
+      if (isCreateOpen) {
+        choiceBtn.className = "py-2 uppercase text-white/85 hover:text-[#aefb12] transition-colors";
+        openBtn.className = "py-2 uppercase text-white/85 hover:text-[#aefb12] transition-colors";
+        return;
+      }
+
+      if (activeCategory === "choice") {
+        choiceBtn.className = "py-2 uppercase text-[#aefb12] hover:text-[#aefb12] transition-colors";
+        openBtn.className = "py-2 uppercase text-white/85 hover:text-[#aefb12] transition-colors";
+      } else {
+        openBtn.className = "py-2 uppercase text-[#aefb12] hover:text-[#aefb12] transition-colors";
+        choiceBtn.className = "py-2 uppercase text-white/85 hover:text-[#aefb12] transition-colors";
+      }
+    }
+
+    function switchCategory(category) {
+      activeCategory = category === "open" ? "open" : "choice";
+      updateCategoryNavStyles();
+      const catQuestions = getChronologicalQuestions(activeCategory);
+      if (catQuestions.length === 0) {
+        activeQuestionId = null;
+        switchView("explore");
+      } else {
+        activeQuestionId = catQuestions[catQuestions.length - 1].id;
+        switchView("question");
+      }
+    }
+
+    // --- 4. Creator Lock & Modal Management ---
+    function updateCreatorUI() {
+      const createBtn = document.getElementById("nav-create-btn");
+      const lockBtn = document.getElementById("nav-lock-btn");
+      const lockIcon = document.getElementById("nav-lock-icon");
+      const exploreNewBtn = document.getElementById("explore-new-btn");
+
+      if (isCreatorUnlocked) {
+        createBtn.classList.remove("hidden");
+        createBtn.classList.add("inline-flex");
+        exploreNewBtn.classList.remove("hidden");
+        lockBtn.title = "Tvůrce odemčen (klikněte pro správu)";
+        lockBtn.className = "w-9 h-9 sm:w-10 sm:h-10 bg-[#13236b] hover:bg-[#0d194d] text-[#aefb12] flex items-center justify-center transition-colors shrink-0";
+        lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />`;
+      } else {
+        createBtn.classList.add("hidden");
+        createBtn.classList.remove("inline-flex");
+        exploreNewBtn.classList.add("hidden");
+        lockBtn.title = "Přístup pro tvůrce";
+        lockBtn.className = "w-9 h-9 sm:w-10 sm:h-10 bg-[#13236b] hover:bg-[#0d194d] text-white flex items-center justify-center transition-colors shrink-0";
+        lockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />`;
+
+        if (!document.getElementById("view-create").classList.contains("hidden")) {
+          const ordered = getChronologicalQuestions();
+          if (ordered.length > 0) {
+            activeQuestionId = ordered[ordered.length - 1].id;
+            switchView("question");
+          } else {
+            switchView("explore");
+          }
+        }
+      }
+
+      if (!document.getElementById("creator-auth-modal").classList.contains("hidden")) {
+        renderCreatorModalState();
+      }
+    }
+
+    function openCreatorModal() {
+      if (!settingsLoaded) return;
+      document.getElementById("creator-auth-modal").classList.remove("hidden");
+      renderCreatorModalState();
+    }
+
+    function closeCreatorModal() {
+      document.getElementById("creator-auth-modal").classList.add("hidden");
+      ["setup-password-input", "setup-password-confirm", "unlock-password-input", "modal-new-password-input"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = "";
+          clearFieldInvalid(el);
+        }
+      });
+    }
+
+    function renderCreatorModalState() {
+      const setupSec = document.getElementById("modal-setup-section");
+      const unlockSec = document.getElementById("modal-unlock-section");
+      const unlockedSec = document.getElementById("modal-unlocked-section");
+
+      setupSec.classList.add("hidden");
+      unlockSec.classList.add("hidden");
+      unlockedSec.classList.add("hidden");
+
+      if (!settingsLoaded) return;
+
+      if (!storedPasswordHash) {
+        setupSec.classList.remove("hidden");
+        setTimeout(() => document.getElementById("setup-password-input")?.focus(), 40);
+      } else if (!isCreatorUnlocked) {
+        unlockSec.classList.remove("hidden");
+        setTimeout(() => document.getElementById("unlock-password-input")?.focus(), 40);
+      } else {
+        unlockedSec.classList.remove("hidden");
+      }
+    }
+
+    async function handleSetupPassword(e) {
+      e.preventDefault();
+      if (!currentUser || !settingsLoaded) return;
+      const pwInput = document.getElementById("setup-password-input");
+      const confirmInput = document.getElementById("setup-password-confirm");
+      const pw = pwInput.value;
+      const confirm = confirmInput.value;
+
+      clearFieldInvalid(pwInput);
+      clearFieldInvalid(confirmInput);
+
+      if (!pw || pw.length < 4) {
+        markFieldInvalid(pwInput);
+        pwInput.focus();
+        showToast("Heslo musí mít alespoň 4 znaky.", "error");
+        return;
+      }
+      if (pw !== confirm) {
+        markFieldInvalid(confirmInput);
+        confirmInput.focus();
+        showToast("Hesla se neshodují.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("setup-password-btn");
+      btn.disabled = true;
+      btn.textContent = "Ukládání...";
+
+      try {
+        const hash = await hashPassword(pw);
+        await setDoc(settingsDocRef, {
+          passwordHash: hash,
+          updatedAt: Date.now(),
+          updatedBy: currentUser.uid
+        });
+        storedPasswordHash = hash;
+        isCreatorUnlocked = true;
+        sessionStorage.setItem(SESSION_PW_KEY, hash);
+        updateCreatorUI();
+        closeCreatorModal();
+        switchView("create");
+      } catch (err) {
+        console.error("Error saving host password:", err);
+        showToast("Heslo se nepodařilo uložit.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Uložit heslo";
+      }
+    }
+
+    async function handleUnlockPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById("unlock-password-input");
+      const entered = input.value;
+      clearFieldInvalid(input);
+
+      if (!entered) {
+        markFieldInvalid(input);
+        input.focus();
+        return;
+      }
+
+      const enteredHash = await hashPassword(entered);
+      if (enteredHash === storedPasswordHash) {
+        isCreatorUnlocked = true;
+        sessionStorage.setItem(SESSION_PW_KEY, enteredHash);
+        updateCreatorUI();
+        closeCreatorModal();
+        showToast("Odemčeno.", "success");
+      } else {
+        markFieldInvalid(input);
+        input.value = "";
+        input.focus();
+        showToast("Nesprávné heslo.", "error");
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      if (!isCreatorUnlocked || !currentUser) return;
+      const input = document.getElementById("modal-new-password-input");
+      const newPw = input.value;
+      clearFieldInvalid(input);
+
+      if (!newPw || newPw.length < 4) {
+        markFieldInvalid(input);
+        input.focus();
+        showToast("Nové heslo musí mít alespoň 4 znaky.", "error");
+        return;
+      }
+
+      try {
+        const newHash = await hashPassword(newPw);
+        await setDoc(settingsDocRef, {
+          passwordHash: newHash,
+          updatedAt: Date.now(),
+          updatedBy: currentUser.uid
+        });
+        storedPasswordHash = newHash;
+        sessionStorage.setItem(SESSION_PW_KEY, newHash);
+        input.value = "";
+        closeCreatorModal();
+        showToast("Heslo uloženo.", "success");
+      } catch (err) {
+        console.error("Error changing password:", err);
+        showToast("Heslo se nepodařilo aktualizovat.", "error");
+      }
+    }
+
+    function handleLockCreator() {
+      isCreatorUnlocked = false;
+      sessionStorage.removeItem(SESSION_PW_KEY);
+      updateCreatorUI();
+      closeCreatorModal();
+      showToast("Odhlášeno.", "info");
+    }
+
+    // --- 5. Navigation & View Switching ---
+    function switchView(viewName) {
+      if (viewName === "create" && !isCreatorUnlocked) {
+        openCreatorModal();
+        return;
+      }
+
+      document.getElementById("view-create").classList.add("hidden");
+      document.getElementById("view-question").classList.add("hidden");
+      document.getElementById("view-explore").classList.add("hidden");
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+      updateCategoryNavStyles();
+
+      if (viewName === "explore") {
+        renderExploreList();
+      } else if (viewName === "question") {
+        renderActiveQuestion();
+      } else if (viewName === "create") {
+        pendingDeleteQuestionId = null;
+        renderManageQuestionsList();
+        autoResizeQuestionInput();
+      }
+    }
+
+    function showOpenCorrectError(message = "Zadejte prosím správnou odpověď.") {
+      const errEl = document.getElementById("open-correct-error");
+      if (!errEl) return;
+      errEl.textContent = message;
+      errEl.classList.remove("hidden");
+    }
+
+    function hideOpenCorrectError() {
+      const errEl = document.getElementById("open-correct-error");
+      if (!errEl) return;
+      errEl.classList.add("hidden");
+    }
+
+    function resetCreateFormState() {
+      editingQuestionId = null;
+      document.getElementById("create-form").reset();
+      document.getElementById("create-section-title").textContent = "Vytvořit otázku";
+      document.getElementById("submit-question-btn").textContent = "Zveřejnit otázku";
+      document.getElementById("cancel-edit-btn").classList.add("hidden");
+      clearFieldInvalid(document.getElementById("question-input"));
+      clearFieldInvalid(document.getElementById("open-correct-input"));
+      hideQuestionInputError();
+      hideChoiceBuilderError();
+      hideOpenCorrectError();
+      autoResizeQuestionInput();
+      builderChoices = [
+        { id: "c1", text: "" },
+        { id: "c2", text: "" },
+        { id: "c3", text: "" },
+        { id: "c4", text: "" }
+      ];
+      correctChoiceIndex = 0;
+      renderChoiceBuilder();
+      setCreateMode("choice");
+    }
+
+    function startEditingQuestion(q) {
+      if (!q) return;
+      editingQuestionId = q.id;
+      pendingDeleteQuestionId = null;
+
+      clearFieldInvalid(document.getElementById("question-input"));
+      clearFieldInvalid(document.getElementById("open-correct-input"));
+      hideQuestionInputError();
+      hideChoiceBuilderError();
+      hideOpenCorrectError();
+
+      document.getElementById("create-section-title").textContent = "Upravit otázku";
+      document.getElementById("submit-question-btn").textContent = "Uložit změny";
+      document.getElementById("cancel-edit-btn").classList.remove("hidden");
+
+      const qInput = document.getElementById("question-input");
+      qInput.value = q.question || "";
+      autoResizeQuestionInput();
+
+      document.getElementById("author-input").value = q.author || "";
+
+      if (q.type === "choice") {
+        setCreateMode("choice");
+        const existingChoices = Array.isArray(q.choices) && q.choices.length >= 2 ? q.choices : ["", ""];
+        builderChoices = existingChoices.map((text, idx) => ({
+          id: `edit_${idx}_${Date.now()}`,
+          text: String(text || "")
+        }));
+        correctChoiceIndex =
+          typeof q.correctIndex === "number" && q.correctIndex >= 0 && q.correctIndex < builderChoices.length
+            ? q.correctIndex
+            : 0;
+        renderChoiceBuilder();
+      } else {
+        setCreateMode("open");
+        const primary = q.correctAnswer || "";
+        document.getElementById("open-correct-input").value = primary;
+        const aliases = Array.isArray(q.acceptedAnswers)
+          ? q.acceptedAnswers.filter((ans) => normalizeAnswerText(ans) !== normalizeAnswerText(primary))
+          : [];
+        document.getElementById("open-aliases-input").value = aliases.join(", ");
+      }
+
+      renderManageQuestionsList();
+      document.getElementById("view-create").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function autoResizeQuestionInput() {
+      const qInput = document.getElementById("question-input");
+      if (!qInput) return;
+      qInput.style.height = "auto";
+      qInput.style.height = `${qInput.scrollHeight}px`;
+    }
+
+    function showQuestionInputError(message = "Zadejte prosím znění otázky.") {
+      const errEl = document.getElementById("question-input-error");
+      if (!errEl) return;
+      errEl.textContent = message;
+      errEl.classList.remove("hidden");
+    }
+
+    function hideQuestionInputError() {
+      const errEl = document.getElementById("question-input-error");
+      if (!errEl) return;
+      errEl.classList.add("hidden");
+    }
+
+    function showChoiceBuilderError(message = "Vyplňte prosím všechny možnosti odpovědi.") {
+      const errEl = document.getElementById("choice-builder-error");
+      if (!errEl) return;
+      errEl.textContent = message;
+      errEl.classList.remove("hidden");
+    }
+
+    function hideChoiceBuilderError() {
+      const errEl = document.getElementById("choice-builder-error");
+      if (!errEl) return;
+      errEl.classList.add("hidden");
+    }
+
+    // --- 6. Question Builder UI ---
+    function setCreateMode(mode) {
+      createMode = mode;
+      const choiceBtn = document.getElementById("mode-choice-btn");
+      const openBtn = document.getElementById("mode-open-btn");
+      const choiceBuilder = document.getElementById("choice-builder");
+      const openBuilder = document.getElementById("open-builder");
+
+      hideChoiceBuilderError();
+      hideOpenCorrectError();
+
+      if (mode === "choice") {
+        choiceBtn.className = "p-3.5 sm:p-4 min-h-[54px] bg-[#13236b] text-white text-left transition-colors flex items-center gap-3.5";
+        choiceBtn.querySelector("div:first-child").className = "w-9 h-9 bg-[#aefb12] text-[#13236b] flex items-center justify-center shrink-0";
+        choiceBtn.querySelector("div:last-child").className = "font-extrabold uppercase tracking-wider text-xs text-white";
+
+        openBtn.className = "p-3.5 sm:p-4 min-h-[54px] bg-[#ebebeb] hover:bg-[#e0e0e0] text-[#1a1a1a] text-left transition-colors flex items-center gap-3.5";
+        openBtn.querySelector("div:first-child").className = "w-9 h-9 bg-white text-[#13236b] flex items-center justify-center shrink-0";
+        openBtn.querySelector("div:last-child").className = "font-extrabold uppercase tracking-wider text-xs text-[#1a1a1a]";
+
+        choiceBuilder.classList.remove("hidden");
+        openBuilder.classList.add("hidden");
+      } else {
+        openBtn.className = "p-3.5 sm:p-4 min-h-[54px] bg-[#13236b] text-white text-left transition-colors flex items-center gap-3.5";
+        openBtn.querySelector("div:first-child").className = "w-9 h-9 bg-[#aefb12] text-[#13236b] flex items-center justify-center shrink-0";
+        openBtn.querySelector("div:last-child").className = "font-extrabold uppercase tracking-wider text-xs text-white";
+
+        choiceBtn.className = "p-3.5 sm:p-4 min-h-[54px] bg-[#ebebeb] hover:bg-[#e0e0e0] text-[#1a1a1a] text-left transition-colors flex items-center gap-3.5";
+        choiceBtn.querySelector("div:first-child").className = "w-9 h-9 bg-white text-[#13236b] flex items-center justify-center shrink-0";
+        choiceBtn.querySelector("div:last-child").className = "font-extrabold uppercase tracking-wider text-xs text-[#1a1a1a]";
+
+        openBuilder.classList.remove("hidden");
+        choiceBuilder.classList.add("hidden");
+      }
+    }
+
+    function renderChoiceBuilder() {
+      const container = document.getElementById("choices-list");
+      container.innerHTML = "";
+      hideChoiceBuilderError();
+
+      builderChoices.forEach((choice, idx) => {
+        const isCorrect = idx === correctChoiceIndex;
+        const row = document.createElement("div");
+        row.className = `flex items-center gap-2.5 p-2.5 transition-colors ${isCorrect ? "bg-[#aefb12]/30" : "bg-[#ebebeb]"}`;
+
+        row.innerHTML = `
+          <button
+            type="button"
+            data-select-correct="${idx}"
+            title="Označit jako správnou odpověď"
+            class="w-9 h-9 flex items-center justify-center text-xs font-extrabold shrink-0 transition-colors ${
+              isCorrect
+                ? "bg-[#aefb12] text-[#13236b]"
+                : "bg-white text-[#13236b] hover:bg-[#13236b] hover:text-white"
+            }"
+          >
+            ${isCorrect ? "✓" : String.fromCharCode(65 + idx)}
+          </button>
+          <input
+            type="text"
+            data-choice-input="${idx}"
+            value="${escapeHtml(choice.text)}"
+            placeholder="Možnost ${String.fromCharCode(65 + idx)}"
+            class="flex-1 min-w-0 bg-transparent px-2 py-2 text-base sm:text-sm font-semibold text-[#1a1a1a] placeholder-[#666666] focus:outline-none"
+          />
+          ${
+            builderChoices.length > 2
+              ? `<button type="button" data-remove-choice="${idx}" title="Odstranit možnost" class="p-2 text-[#666666] hover:text-rose-600 transition-colors shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </button>`
+              : ""
+          }
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll("[data-select-correct]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          correctChoiceIndex = Number(btn.getAttribute("data-select-correct"));
+          renderChoiceBuilder();
+        });
+      });
+
+      container.querySelectorAll("[data-choice-input]").forEach((inp) => {
+        inp.addEventListener("input", (e) => {
+          const idx = Number(inp.getAttribute("data-choice-input"));
+          builderChoices[idx].text = e.target.value;
+          const rowEl = inp.parentElement;
+          if (rowEl && rowEl.classList.contains("bg-rose-100")) {
+            rowEl.classList.remove("bg-rose-100");
+            rowEl.classList.add(idx === correctChoiceIndex ? "bg-[#aefb12]/30" : "bg-[#ebebeb]");
+          }
+          if (builderChoices.every((c) => c.text.trim() !== "")) {
+            hideChoiceBuilderError();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-remove-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-remove-choice"));
+          builderChoices.splice(idx, 1);
+          if (correctChoiceIndex >= builderChoices.length) {
+            correctChoiceIndex = 0;
+          } else if (idx < correctChoiceIndex) {
+            correctChoiceIndex -= 1;
+          }
+          renderChoiceBuilder();
+        });
+      });
+    }
+
+    function renderManageQuestionsList() {
+      const sectionEl = document.getElementById("manage-questions-section");
+      const listEl = document.getElementById("manage-questions-list");
+      const choiceOrdered = getChronologicalQuestions("choice").map((q, idx) => ({ ...q, dayNum: idx + 1 }));
+      const openOrdered = getChronologicalQuestions("open").map((q, idx) => ({ ...q, dayNum: idx + 1 }));
+
+      if (choiceOrdered.length === 0 && openOrdered.length === 0) {
+        sectionEl.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      sectionEl.classList.remove("hidden");
+      listEl.innerHTML = "";
+
+      const sections = [
+        { title: "Tipovačka", items: choiceOrdered },
+        { title: "Bez nápovědy", items: openOrdered }
+      ];
+
+      sections.forEach((group) => {
+        if (group.items.length === 0) return;
+
+        const groupWrapper = document.createElement("div");
+        groupWrapper.className = "space-y-2";
+        groupWrapper.innerHTML = `
+          <div class="bg-[#13236b] text-white px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider">
+            ${group.title}
+          </div>
+          <div class="space-y-2" data-group-items></div>
+        `;
+
+        const itemsContainer = groupWrapper.querySelector("[data-group-items]");
+
+        group.items.forEach((q) => {
+          const isConfirming = pendingDeleteQuestionId === q.id;
+          const isBeingEdited = editingQuestionId === q.id;
+
+          const row = document.createElement("div");
+          row.className = `p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+            isBeingEdited ? "bg-[#aefb12]/35" : "bg-white"
+          }`;
+
+          if (isConfirming) {
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600">
+                  Opravdu chcete odstranit Den ${q.dayNum} (${group.title})?
+                </div>
+                <p class="text-xs font-medium text-[#555555] break-words mt-0.5">${escapeHtml(q.question)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-confirm-delete="${q.id}"
+                  class="min-h-[38px] px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
+                >
+                  Ano, odstranit
+                </button>
+                <button
+                  type="button"
+                  data-cancel-delete
+                  class="min-h-[38px] px-3.5 py-2 bg-[#ebebeb] hover:bg-[#dedede] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider transition-colors"
+                >
+                  Zrušit
+                </button>
+              </div>
+            `;
+          } else {
+            row.innerHTML = `
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 bg-[#13236b] text-[#aefb12] text-[11px] font-extrabold uppercase tracking-wider">Den ${q.dayNum}</span>
+                </div>
+                <p class="text-sm font-bold text-[#1a1a1a] break-words mt-1">${escapeHtml(q.question)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+                <button
+                  type="button"
+                  data-edit-question="${q.id}"
+                  class="min-h-[38px] px-3.5 py-2 bg-[#13236b] hover:bg-[#0d194d] text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
+                >
+                  Upravit
+                </button>
+                <button
+                  type="button"
+                  data-request-delete="${q.id}"
+                  class="min-h-[38px] px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
+                >
+                  Odstranit
+                </button>
+              </div>
+            `;
+          }
+
+          itemsContainer.appendChild(row);
+        });
+
+        listEl.appendChild(groupWrapper);
+      });
+
+      listEl.querySelectorAll("[data-edit-question]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-edit-question");
+          const targetQ = allQuestions.find((item) => item.id === targetId);
+          if (targetQ) startEditingQuestion(targetQ);
+        });
+      });
+
+      listEl.querySelectorAll("[data-request-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingDeleteQuestionId = btn.getAttribute("data-request-delete");
+          renderManageQuestionsList();
+        });
+      });
+
+      listEl.querySelectorAll("[data-cancel-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pendingDeleteQuestionId = null;
+          renderManageQuestionsList();
+        });
+      });
+
+      listEl.querySelectorAll("[data-confirm-delete]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.getAttribute("data-confirm-delete");
+          if (!targetId) return;
+          try {
+            await deleteDoc(doc(db, "artifacts", appId, "public", "data", "questions", targetId));
+            if (activeQuestionId === targetId) {
+              activeQuestionId = null;
+            }
+            if (editingQuestionId === targetId) {
+              resetCreateFormState();
+            }
+            pendingDeleteQuestionId = null;
+            showToast("Otázka byla odstraněna.", "info");
+          } catch (err) {
+            console.error("Error deleting question:", err);
+            showToast("Otázku se nepodařilo odstranit.", "error");
+          }
+        });
+      });
+    }
+
+    // --- 7. Main Question & Live Analytics Rendering ---
+    function getUserSubmissionForQuestion(questionId) {
+      if (sessionSubmittedByQ.has(questionId)) {
+        return sessionSubmittedByQ.get(questionId);
+      }
+      if (!currentUser) return null;
+      return allAnswers.find((a) => a.questionId === questionId && a.userId === currentUser.uid) || null;
+    }
+
+    function openQuestionById(id) {
+      activeQuestionId = id;
+      switchView("question");
+    }
+
+    function renderActiveQuestion() {
+      const orderedQuestions = getChronologicalQuestions();
+      if (orderedQuestions.length === 0) {
+        activeQuestionId = null;
+        switchView("explore");
+        return;
+      }
+
+      let currentIndex = orderedQuestions.findIndex((q) => q.id === activeQuestionId);
+      if (currentIndex === -1) {
+        currentIndex = orderedQuestions.length - 1;
+        activeQuestionId = orderedQuestions[currentIndex].id;
+      }
+
+      const question = orderedQuestions[currentIndex];
+      const dayNumber = currentIndex + 1;
+      const totalDays = orderedQuestions.length;
+
+      document.getElementById("q-title").textContent = question.question;
+
+      const authorPill = document.getElementById("q-author-pill");
+      if (question.author) {
+        authorPill.textContent = `Autor: ${question.author}`;
+        authorPill.classList.remove("hidden");
+      } else {
+        authorPill.classList.add("hidden");
+      }
+
+      const prevBtn = document.getElementById("prev-day-btn");
+      const nextBtn = document.getElementById("next-day-btn");
+      prevBtn.disabled = currentIndex <= 0;
+      nextBtn.disabled = currentIndex >= totalDays - 1;
+
+      document.getElementById("nav-strip-label").textContent = `Den ${dayNumber} z ${totalDays}`;
+      const todayBadgeEl = document.getElementById("nav-today-badge");
+      if (todayBadgeEl) {
+        todayBadgeEl.classList.toggle("hidden", currentIndex !== totalDays - 1);
+      }
+
+      const qAnswers = allAnswers.filter((a) => a.questionId === question.id);
+      const totalBadge = document.getElementById("q-total-badge");
+      if (qAnswers.length > 0) {
+        totalBadge.textContent = `${qAnswers.length} ${qAnswers.length === 1 ? "odpověď" : qAnswers.length < 5 ? "odpovědi" : "odpovědí"}`;
+        totalBadge.classList.remove("hidden");
+      } else {
+        totalBadge.classList.add("hidden");
+      }
+
+      const existingSubmission = getUserSubmissionForQuestion(question.id);
+      const hasSubmitted = Boolean(existingSubmission);
+
+      const choicesContainer = document.getElementById("play-choices-container");
+      const openForm = document.getElementById("play-open-form");
+      const resultBanner = document.getElementById("user-result-banner");
+      const resultsDashboard = document.getElementById("results-dashboard");
+
+      if (question.type === "choice") {
+        openForm.classList.add("hidden");
+        choicesContainer.classList.remove("hidden");
+        choicesContainer.innerHTML = "";
+
+        (question.choices || []).forEach((choiceText, idx) => {
+          const isPicked = existingSubmission && existingSubmission.selectedIndex === idx;
+          const isOfficialCorrect = idx === question.correctIndex;
+
+          let cardClass = "bg-[#ebebeb] hover:bg-[#e0e0e0] text-[#1a1a1a]";
+          let badgeClass = "bg-white text-[#13236b]";
+          let statusLabel = "";
+
+          if (hasSubmitted) {
+            if (isOfficialCorrect) {
+              cardClass = "bg-[#aefb12] text-[#13236b]";
+              badgeClass = "bg-[#13236b] text-[#aefb12]";
+              statusLabel = isPicked ? "Vaše volba · Správně" : "Správná odpověď";
+            } else if (isPicked) {
+              cardClass = "bg-rose-600 text-white";
+              badgeClass = "bg-white text-rose-600";
+              statusLabel = "Vaše volba · Špatně";
+            } else {
+              cardClass = "bg-[#ebebeb] text-[#666666] opacity-75";
+              badgeClass = "bg-white text-[#666666]";
+            }
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = hasSubmitted;
+          btn.className = `w-full min-h-[54px] p-3.5 sm:p-4 text-left flex items-center justify-between gap-3 transition-colors ${cardClass} ${hasSubmitted ? "cursor-default" : "cursor-pointer"}`;
+          btn.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeClass}">
+                ${String.fromCharCode(65 + idx)}
+              </span>
+              <span class="font-bold text-sm sm:text-base break-words">${escapeHtml(choiceText)}</span>
+            </div>
+            ${statusLabel ? `<span class="text-[11px] font-extrabold uppercase tracking-wider shrink-0 whitespace-nowrap">${statusLabel}</span>` : ""}
+          `;
+          if (!hasSubmitted) {
+            btn.addEventListener("click", () => submitChoiceAnswer(question, idx));
+          }
+          choicesContainer.appendChild(btn);
+        });
+
+        resultBanner.classList.add("hidden");
+      } else {
+        choicesContainer.classList.add("hidden");
+        if (hasSubmitted) {
+          openForm.classList.add("hidden");
+          resultBanner.classList.remove("hidden");
+          const iconEl = document.getElementById("user-result-icon");
+          const headingEl = document.getElementById("user-result-heading");
+          const subtextEl = document.getElementById("user-result-subtext");
+
+          if (existingSubmission.isCorrect) {
+            iconEl.className = "w-9 h-9 bg-[#aefb12] text-[#13236b] flex items-center justify-center shrink-0 font-extrabold text-base";
+            iconEl.textContent = "✓";
+            headingEl.textContent = "Správně!";
+          } else {
+            iconEl.className = "w-9 h-9 bg-rose-600 text-white flex items-center justify-center shrink-0 font-extrabold text-base";
+            iconEl.textContent = "✕";
+            headingEl.textContent = "Špatně";
+          }
+          subtextEl.textContent = `Vaše odpověď: „${existingSubmission.rawAnswer}“`;
+        } else {
+          openForm.classList.remove("hidden");
+          resultBanner.classList.add("hidden");
+        }
+      }
+
+      if (hasSubmitted) {
+        resultsDashboard.classList.remove("hidden");
+        renderAnalytics(question, qAnswers);
+      } else {
+        resultsDashboard.classList.add("hidden");
+      }
+    }
+
+    function renderAnalytics(question, qAnswers) {
+      const total = qAnswers.length;
+      const goodCount = qAnswers.filter((a) => a.isCorrect).length;
+      const wrongCount = total - goodCount;
+
+      const goodPct = total > 0 ? Math.round((goodCount / total) * 100) : 0;
+      const wrongPct = total > 0 ? 100 - goodPct : 0;
+
+      document.getElementById("stat-good-count").textContent = `${goodCount} ${goodCount === 1 ? "člověk" : goodCount < 5 && goodCount > 0 ? "lidé" : "lidí"}`;
+      document.getElementById("stat-good-pct").textContent = `${goodPct}%`;
+      document.getElementById("stat-good-bar").style.width = `${goodPct}%`;
+
+      document.getElementById("stat-wrong-count").textContent = `${wrongCount} ${wrongCount === 1 ? "člověk" : wrongCount < 5 && wrongCount > 0 ? "lidé" : "lidí"}`;
+      document.getElementById("stat-wrong-pct").textContent = `${wrongPct}%`;
+      document.getElementById("stat-wrong-bar").style.width = `${wrongPct}%`;
+
+      const choiceDistSection = document.getElementById("choice-distribution-section");
+      const openGuessesSection = document.getElementById("open-guesses-section");
+
+      if (question.type === "choice") {
+        choiceDistSection.classList.remove("hidden");
+        openGuessesSection.classList.add("hidden");
+
+        const listEl = document.getElementById("choice-distribution-list");
+        listEl.innerHTML = "";
+
+        (question.choices || []).forEach((choiceText, idx) => {
+          const count = qAnswers.filter((a) => a.selectedIndex === idx).length;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          const isCorrect = idx === question.correctIndex;
+
+          const row = document.createElement("div");
+          row.className = "space-y-1.5";
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-3 text-xs font-extrabold uppercase">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 flex items-center justify-center shrink-0 ${isCorrect ? "bg-[#aefb12] text-[#13236b]" : "bg-[#ebebeb] text-[#1a1a1a]"}">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span class="text-[#1a1a1a] break-words">${escapeHtml(choiceText)}</span>
+              </div>
+              <span class="text-[#666666] shrink-0 whitespace-nowrap">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#ebebeb] overflow-hidden">
+              <div class="h-full transition-all duration-500 ${isCorrect ? "bg-[#aefb12]" : "bg-[#13236b]"}" style="width: ${pct}%"></div>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      } else {
+        choiceDistSection.classList.add("hidden");
+        openGuessesSection.classList.remove("hidden");
+
+        const listEl = document.getElementById("open-guesses-list");
+        listEl.innerHTML = "";
+
+        const grouped = new Map();
+        qAnswers.forEach((ans) => {
+          const norm = ans.normalizedAnswer || normalizeAnswerText(ans.rawAnswer);
+          if (!norm) return;
+          if (!grouped.has(norm)) {
+            grouped.set(norm, {
+              label: ans.rawAnswer,
+              count: 0,
+              isCorrect: Boolean(ans.isCorrect)
+            });
+          }
+          grouped.get(norm).count += 1;
+        });
+
+        const sortedGuesses = Array.from(grouped.values()).sort((a, b) => b.count - a.count);
+
+        sortedGuesses.forEach((guess, idx) => {
+          const pct = total > 0 ? Math.round((guess.count / total) * 100) : 0;
+          const row = document.createElement("div");
+          row.className = "space-y-1.5";
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-3 text-xs font-extrabold uppercase">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 shrink-0 ${guess.isCorrect ? "bg-[#aefb12] text-[#13236b]" : "bg-rose-600 text-white"}">
+                  #${idx + 1}
+                </span>
+                <span class="text-[#1a1a1a] break-words">${escapeHtml(guess.label)}</span>
+              </div>
+              <span class="text-[#666666] shrink-0 whitespace-nowrap">${guess.count}× (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#ebebeb] overflow-hidden">
+              <div class="h-full transition-all duration-500 ${guess.isCorrect ? "bg-[#aefb12]" : "bg-rose-600"}" style="width: ${pct}%"></div>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    // --- 8. Submit Handlers (Create Question, Submit Choice, Submit Open) ---
+    async function createQuestion(e) {
+      e.preventDefault();
+      if (!currentUser || !isCreatorUnlocked) return;
+
+      const questionInputEl = document.getElementById("question-input");
+      const openCorrectEl = document.getElementById("open-correct-input");
+      clearFieldInvalid(questionInputEl);
+      clearFieldInvalid(openCorrectEl);
+      hideQuestionInputError();
+      hideChoiceBuilderError();
+      hideOpenCorrectError();
+
+      const questionText = questionInputEl.value.trim();
+      const authorText = document.getElementById("author-input").value.trim();
+
+      if (!questionText) {
+        markFieldInvalid(questionInputEl);
+        showQuestionInputError("Zadejte prosím znění otázky.");
+        questionInputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        questionInputEl.focus();
+        return;
+      }
+
+      let payload = {
+        question: questionText,
+        author: authorText,
+        type: createMode
+      };
+
+      if (createMode === "choice") {
+        const choiceRows = document.querySelectorAll("#choices-list > div");
+        let missingIndex = -1;
+        builderChoices.forEach((c, idx) => {
+          const rowEl = choiceRows[idx];
+          if (!c.text.trim()) {
+            if (missingIndex === -1) missingIndex = idx;
+            if (rowEl) {
+              rowEl.classList.remove("bg-[#ebebeb]", "bg-[#aefb12]/30");
+              rowEl.classList.add("bg-rose-100");
+            }
+          }
+        });
+
+        if (missingIndex !== -1) {
+          choiceRows[missingIndex]?.querySelector("input")?.focus();
+          showChoiceBuilderError("Vyplňte prosím všechny možnosti odpovědi.");
+          return;
+        }
+
+        const cleanedChoices = builderChoices.map((c) => c.text.trim());
+        payload.choices = cleanedChoices;
+        payload.correctIndex = correctChoiceIndex;
+      } else {
+        const correctOpen = openCorrectEl.value.trim();
+        if (!correctOpen) {
+          markFieldInvalid(openCorrectEl);
+          showOpenCorrectError("Zadejte prosím správnou odpověď.");
+          openCorrectEl.focus();
+          return;
+        }
+        const aliasesRaw = document.getElementById("open-aliases-input").value;
+        const acceptedAnswers = [
+          correctOpen,
+          ...aliasesRaw
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        ];
+        payload.correctAnswer = correctOpen;
+        payload.acceptedAnswers = Array.from(new Set(acceptedAnswers));
+      }
+
+      const isEditing = Boolean(editingQuestionId);
+      const targetEditId = editingQuestionId;
+      const submitBtn = document.getElementById("submit-question-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEditing ? "Ukládání..." : "Zveřejňování...";
+
+      try {
+        const createdCategory = createMode;
+        let targetQuestionId = targetEditId;
+
+        if (isEditing && targetEditId) {
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "questions", targetEditId), {
+            ...payload,
+            updatedAt: Date.now()
+          });
+          showToast("Otázka byla upravena!", "success");
+        } else {
+          const docRef = await addDoc(questionsCol, {
+            ...payload,
+            createdAt: Date.now(),
+            creatorId: currentUser.uid
+          });
+          targetQuestionId = docRef.id;
+          showToast("Otázka byla zveřejněna!", "success");
+        }
+
+        resetCreateFormState();
+        activeCategory = createdCategory;
+        openQuestionById(targetQuestionId);
+      } catch (err) {
+        console.error("Error saving question:", err);
+        showToast("Otázku se nepodařilo uložit. Zkuste to znovu.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = editingQuestionId ? "Uložit změny" : "Zveřejnit otázku";
+      }
+    }
+
+    async function submitChoiceAnswer(question, selectedIndex) {
+      if (!currentUser) return;
+      if (getUserSubmissionForQuestion(question.id)) return;
+
+      const isCorrect = selectedIndex === question.correctIndex;
+      const rawAnswer = question.choices[selectedIndex] || "";
+
+      const answerRecord = {
+        questionId: question.id,
+        userId: currentUser.uid,
+        type: "choice",
+        selectedIndex,
+        rawAnswer,
+        normalizedAnswer: normalizeAnswerText(rawAnswer),
+        isCorrect,
+        createdAt: Date.now()
+      };
+
+      persistSessionSubmission(question.id, answerRecord);
+      renderActiveQuestion();
+
+      try {
+        const docRef = await addDoc(answersCol, answerRecord);
+        answerRecord.id = docRef.id;
+        persistSessionSubmission(question.id, answerRecord);
+      } catch (err) {
+        console.error("Error saving choice answer:", err);
+        showToast("Nepodařilo se uložit vaši odpověď.", "error");
+      }
+    }
+
+    async function submitOpenAnswer(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const orderedQuestions = getChronologicalQuestions();
+      const question = orderedQuestions.find((q) => q.id === activeQuestionId);
+      if (!question) return;
+
+      const inputEl = document.getElementById("play-open-input");
+      const rawAnswer = inputEl.value.trim();
+      clearFieldInvalid(inputEl);
+
+      if (!rawAnswer) {
+        markFieldInvalid(inputEl);
+        inputEl.focus();
+        return;
+      }
+
+      const normGuess = normalizeAnswerText(rawAnswer);
+      const validList = Array.isArray(question.acceptedAnswers)
+        ? question.acceptedAnswers
+        : [question.correctAnswer];
+      const isCorrect = validList.some((ans) => normalizeAnswerText(ans) === normGuess);
+
+      const answerRecord = {
+        questionId: question.id,
+        userId: currentUser.uid,
+        type: "open",
+        rawAnswer,
+        normalizedAnswer: normGuess,
+        isCorrect,
+        createdAt: Date.now()
+      };
+
+      const existing = getUserSubmissionForQuestion(question.id);
+      persistSessionSubmission(question.id, answerRecord);
+      inputEl.value = "";
+      renderActiveQuestion();
+
+      try {
+        if (existing && existing.id) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "answers", existing.id), answerRecord);
+        } else {
+          const docRef = await addDoc(answersCol, answerRecord);
+          answerRecord.id = docRef.id;
+          persistSessionSubmission(question.id, answerRecord);
+        }
+      } catch (err) {
+        console.error("Error saving open answer:", err);
+        showToast("Nepodařilo se uložit vaši odpověď.", "error");
+      }
+    }
+
+    // --- 9. Event Listeners & Empty State ---
+    function renderExploreList() {
+      const listEl = document.getElementById("explore-list");
+      const headerEl = document.getElementById("explore-header");
+      const orderedQuestions = getChronologicalQuestions();
+
+      headerEl.classList.add("hidden");
+      listEl.innerHTML = "";
+
+      if (orderedQuestions.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white p-8 sm:p-10 text-center">
+            <h3 class="font-display text-2xl font-extrabold uppercase text-[#13236b]">Zatím nebyly vytvořeny žádné otázky!</h3>
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById("nav-home-btn").addEventListener("click", () => {
+      switchCategory("choice");
+    });
+
+    document.getElementById("subnav-choice-btn").addEventListener("click", () => {
+      switchCategory("choice");
+    });
+
+    document.getElementById("subnav-open-btn").addEventListener("click", () => {
+      switchCategory("open");
+    });
+
+    document.getElementById("nav-create-btn").addEventListener("click", () => {
+      resetCreateFormState();
+      switchView("create");
+    });
+
+    document.getElementById("cancel-edit-btn").addEventListener("click", () => {
+      resetCreateFormState();
+      renderManageQuestionsList();
+    });
+
+    document.getElementById("explore-new-btn").addEventListener("click", () => {
+      resetCreateFormState();
+      switchView("create");
+    });
+
+    document.getElementById("nav-lock-btn").addEventListener("click", openCreatorModal);
+    document.getElementById("close-auth-modal-btn").addEventListener("click", closeCreatorModal);
+    document.getElementById("creator-auth-modal").addEventListener("click", (e) => {
+      if (e.target.id === "creator-auth-modal") closeCreatorModal();
+    });
+
+    document.getElementById("setup-password-form").addEventListener("submit", handleSetupPassword);
+    document.getElementById("unlock-password-form").addEventListener("submit", handleUnlockPassword);
+    document.getElementById("modal-change-password-form").addEventListener("submit", handleChangePassword);
+    document.getElementById("modal-lock-btn").addEventListener("click", handleLockCreator);
+
+    ["setup-password-input", "setup-password-confirm", "unlock-password-input", "modal-new-password-input", "play-open-input"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", () => clearFieldInvalid(el));
+      }
+    });
+
+    const openCorrectInputEl = document.getElementById("open-correct-input");
+    if (openCorrectInputEl) {
+      openCorrectInputEl.addEventListener("input", () => {
+        clearFieldInvalid(openCorrectInputEl);
+        hideOpenCorrectError();
+      });
+    }
+
+    const questionTextarea = document.getElementById("question-input");
+    if (questionTextarea) {
+      questionTextarea.addEventListener("input", () => {
+        clearFieldInvalid(questionTextarea);
+        hideQuestionInputError();
+        autoResizeQuestionInput();
+      });
+    }
+
+    document.getElementById("prev-day-btn").addEventListener("click", () => {
+      const ordered = getChronologicalQuestions();
+      const idx = ordered.findIndex((q) => q.id === activeQuestionId);
+      if (idx > 0) {
+        openQuestionById(ordered[idx - 1].id);
+      }
+    });
+
+    document.getElementById("next-day-btn").addEventListener("click", () => {
+      const ordered = getChronologicalQuestions();
+      const idx = ordered.findIndex((q) => q.id === activeQuestionId);
+      if (idx !== -1 && idx < ordered.length - 1) {
+        openQuestionById(ordered[idx + 1].id);
+      }
+    });
+
+    document.getElementById("mode-choice-btn").addEventListener("click", () => setCreateMode("choice"));
+    document.getElementById("mode-open-btn").addEventListener("click", () => setCreateMode("open"));
+    document.getElementById("add-choice-btn").addEventListener("click", () => {
+      if (builderChoices.length >= 8) {
+        showToast("Lze přidat maximálně 8 možností.", "info");
+        return;
+      }
+      builderChoices.push({ id: `c_${Date.now()}`, text: "" });
+      renderChoiceBuilder();
+    });
+
+    document.getElementById("create-form").addEventListener("submit", createQuestion);
+    document.getElementById("play-open-form").addEventListener("submit", submitOpenAnswer);
+
+    // --- 10. Firebase Auth & Realtime Listeners ---
+    let listenersAttached = false;
+    let initialQuestionsLoaded = false;
+
+    function attachFirestoreListeners() {
+      if (listenersAttached) return;
+      listenersAttached = true;
+
+      onSnapshot(
+        settingsDocRef,
+        (docSnap) => {
+          settingsLoaded = true;
+          if (docSnap.exists() && docSnap.data()?.passwordHash) {
+            storedPasswordHash = docSnap.data().passwordHash;
+            const cachedHash = sessionStorage.getItem(SESSION_PW_KEY);
+            isCreatorUnlocked = Boolean(cachedHash && cachedHash === storedPasswordHash);
+          } else {
+            storedPasswordHash = null;
+            isCreatorUnlocked = false;
+          }
+          updateCreatorUI();
+        },
+        (err) => {
+          console.error("Settings snapshot error:", err);
+          settingsLoaded = true;
+          updateCreatorUI();
+        }
+      );
+
+      onSnapshot(
+        questionsCol,
+        (snapshot) => {
+          allQuestions = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+          document.getElementById("loading-overlay").classList.add("hidden");
+          document.getElementById("app-main").classList.remove("hidden");
+
+          const ordered = getChronologicalQuestions();
+
+          if (!initialQuestionsLoaded) {
+            initialQuestionsLoaded = true;
+            if (ordered.length > 0) {
+              activeQuestionId = ordered[ordered.length - 1].id;
+              switchView("question");
+            } else {
+              switchView("explore");
+            }
+          } else {
+            if (!document.getElementById("view-create").classList.contains("hidden")) {
+              renderManageQuestionsList();
+            } else if (ordered.length === 0) {
+              activeQuestionId = null;
+              switchView("explore");
+            } else if (!document.getElementById("view-question").classList.contains("hidden")) {
+              renderActiveQuestion();
+            } else if (!document.getElementById("view-explore").classList.contains("hidden")) {
+              activeQuestionId = ordered[ordered.length - 1].id;
+              switchView("question");
+            }
+          }
+        },
+        (err) => {
+          console.error("Questions snapshot error:", err);
+          showToast("Nepodařilo se načíst otázky.", "error");
+        }
+      );
+
+      onSnapshot(
+        answersCol,
+        (snapshot) => {
+          allAnswers = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          if (!document.getElementById("view-question").classList.contains("hidden")) {
+            renderActiveQuestion();
+          }
+        },
+        (err) => {
+          console.error("Answers snapshot error:", err);
+        }
+      );
+    }
+
+    async function initAuth() {
+      try {
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error("Auth initialization error:", err);
+        showToast("Přihlášení se nezdařilo.", "error");
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+        attachFirestoreListeners();
+      }
+    });
+
+    renderChoiceBuilder();
+    initAuth();
+  </script>
+</body>
+</html>
